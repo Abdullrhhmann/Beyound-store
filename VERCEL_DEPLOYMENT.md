@@ -67,3 +67,17 @@ After both projects are deployed:
 
 - Do not commit `.env` files with real secrets.
 - Vercel environment variable changes require a new deployment to apply.
+
+## Troubleshooting
+
+### CORS error: `No 'Access-Control-Allow-Origin' header`
+
+1. In backend Vercel env vars, set:
+   - `CLIENT_URL=https://<your-frontend-domain>`
+2. If you have multiple frontend domains, comma-separate them:
+   - `CLIENT_URL=https://site-a.vercel.app,https://site-b.vercel.app`
+3. Redeploy backend after updating env vars.
+
+### React `locatorjs` warnings in production
+
+Messages like `Unsupported React renderer ... production is found` are from locator/devtool scripts, not from your API code.

@@ -1,25 +1,27 @@
 const express = require('express');
-const mongoose = require('mongoose');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
+const connectDB = require('./utils/connectDB');
 require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 const isVercel = process.env.VERCEL === '1';
+const normalizeOrigin = (value = '') => value.trim().replace(/\/+$/, '');
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:3000')
   .split(',')
-  .map(url => url.trim())
+  .map(normalizeOrigin)
   .filter(Boolean);
 
 // Middleware
 app.use(helmet());
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
+    const requestOrigin = normalizeOrigin(origin || '');
+    if (!origin || allowedOrigins.includes(requestOrigin)) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));
@@ -40,24 +42,12 @@ const limiter = rateLimit({
 });
 app.use('/api/', limiter);
 
-// MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI)
-.then(() => console.log('Connected to MongoDB'))
-.catch(err => console.error('MongoDB connection error:', err));
-
 // Import routes
 const productRoutes = require('./routes/products');
 const testimonialRoutes = require('./routes/testimonials');
 const orderRoutes = require('./routes/orders');
 const userRoutes = require('./routes/users');
 const chatRoutes = require('./routes/chat');
-
-// Routes
-app.use('/api/products', productRoutes);
-app.use('/api/testimonials', testimonialRoutes);
-app.use('/api/orders', orderRoutes);
-app.use('/api/users', userRoutes);
-app.use('/api/chat', chatRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
@@ -82,6 +72,28 @@ app.get('/api/test-products', (req, res) => {
     ]
   });
 });
+
+// Ensure DB is connected for API routes that need database access.
+app.use('/api', async (req, res, next) => {
+  if (req.path === '/health') {
+    return next();
+  }
+
+  try {
+    await connectDB();
+    return next();
+  } catch (err) {
+    console.error('MongoDB connection error:', err);
+    return res.status(500).json({ message: 'Database connection failed' });
+  }
+});
+
+// Routes
+app.use('/api/products', productRoutes);
+app.use('/api/testimonials', testimonialRoutes);
+app.use('/api/orders', orderRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/chat', chatRoutes);
 
 // Serve static files from React build in production
 if (process.env.NODE_ENV === 'production' && !isVercel) {
