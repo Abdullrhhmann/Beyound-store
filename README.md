@@ -228,6 +228,10 @@ To access the website from mobile devices on the same network:
 
 ## 🚀 Deployment
 
+### Vercel (Frontend + Backend)
+
+Use `VERCEL_DEPLOYMENT.md` for the exact two-project setup (`client` + `server`) and required environment variables.
+
 ### Vercel (Recommended)
 1. Push code to GitHub
 2. Connect repository to Vercel
