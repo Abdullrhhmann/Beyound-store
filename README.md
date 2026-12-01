@@ -2,6 +2,9 @@
 
 # Beyound Store - Modern E-commerce Website
 
+**Live demo:** https://beyound-store.pages.dev (demo mode: the catalogue is served by a Cloudflare Pages Function, orders are accepted but not stored or charged).
+
+
 A full-stack e-commerce website for Beyound Store, built with React frontend and Node.js backend, featuring modern UI/UX design, mobile responsiveness, and complete order management system.
 
 ## Features
