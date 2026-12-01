@@ -1,8 +1,10 @@
+<p align="center"><img src=".github/preview.png" alt="Beyound-store" width="100%"></p>
+
 # Beyound Store - Modern E-commerce Website
 
 A full-stack e-commerce website for Beyound Store, built with React frontend and Node.js backend, featuring modern UI/UX design, mobile responsiveness, and complete order management system.
 
-## 🚀 Features
+## Features
 
 ### Frontend (React)
 - **Modern UI/UX** with smooth animations and transitions
@@ -23,16 +25,16 @@ A full-stack e-commerce website for Beyound Store, built with React frontend and
 - **Environment Variables** for secure configuration
 
 ### Key Features
-- ✅ **Mobile-First Design**
-- ✅ **Real-time Cart Updates**
-- ✅ **Size Selection** for products
-- ✅ **Order Tracking**
-- ✅ **Admin Dashboard**
-- ✅ **Responsive Navigation**
-- ✅ **Smooth Animations**
-- ✅ **Database Integration**
+- **Mobile-First Design**
+- **Real-time Cart Updates**
+- **Size Selection** for products
+- **Order Tracking**
+- **Admin Dashboard**
+- **Responsive Navigation**
+- **Smooth Animations**
+- **Database Integration**
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend
 - **React 18** - UI Framework
@@ -49,7 +51,7 @@ A full-stack e-commerce website for Beyound Store, built with React frontend and
 - **CORS** - Cross-Origin Resource Sharing
 - **Express Validator** - Input Validation
 
-## 📦 Installation
+## Installation
 
 ### Prerequisites
 - Node.js (v16 or higher)
@@ -107,7 +109,7 @@ A full-stack e-commerce website for Beyound Store, built with React frontend and
    npm run dev
    ```
 
-## 🚀 Running the Application
+## Running the Application
 
 ### Development Mode
 ```bash
@@ -126,7 +128,7 @@ cd ../server
 npm start
 ```
 
-## 📱 Mobile Access
+## Mobile Access
 
 To access the website from mobile devices on the same network:
 
@@ -146,7 +148,7 @@ To access the website from mobile devices on the same network:
    http://YOUR_IP_ADDRESS:3000
    ```
 
-## 🗄️ Database Structure
+## Database Structure
 
 ### Products Collection
 ```javascript
@@ -198,7 +200,7 @@ To access the website from mobile devices on the same network:
 }
 ```
 
-## 🔧 API Endpoints
+## API Endpoints
 
 ### Products
 - `GET /api/products` - Get all products
@@ -214,7 +216,7 @@ To access the website from mobile devices on the same network:
 - `GET /api/testimonials` - Get testimonials
 - `POST /api/testimonials` - Add testimonial
 
-## 🎨 Customization
+## Customization
 
 ### Styling
 - Modify `client/src/index.css` for global styles
@@ -226,7 +228,7 @@ To access the website from mobile devices on the same network:
 - Modify testimonials in `server/seed-testimonials.js`
 - Change images in `client/src/assets/`
 
-## 🚀 Deployment
+## Deployment
 
 ### Vercel (Frontend + Backend)
 
@@ -249,7 +251,7 @@ Use `VERCEL_DEPLOYMENT.md` for the exact two-project setup (`client` + `server`)
 - **Railway** - For full-stack
 - **DigitalOcean** - For custom deployment
 
-## 📝 Scripts
+## Scripts
 
 ### Development
 - `npm run dev` - Start development servers
@@ -266,7 +268,7 @@ Use `VERCEL_DEPLOYMENT.md` for the exact two-project setup (`client` + `server`)
 - `node update-products-with-sizes.js` - Add sizes to products
 - `node drop-all-orders.js` - Clear orders
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch
@@ -274,7 +276,7 @@ Use `VERCEL_DEPLOYMENT.md` for the exact two-project setup (`client` + `server`)
 4. Test thoroughly
 5. Submit a pull request
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License.
 
@@ -282,13 +284,13 @@ This project is licensed under the MIT License.
 
 © 2025 Abdulrahman Karkour (@abdullrhhmann). All rights reserved.
 
-## 👨‍💻 Author
+## Author
 
 **Abdulrahman Karkour**
 - Email: abdullrhhmann@gmail.com
 - GitHub: [@abdullrhhmann](https://github.com/abdullrhhmann)
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - React team for the amazing framework
 - Tailwind CSS for the utility-first styling
@@ -297,4 +299,4 @@ This project is licensed under the MIT License.
 
 ---
 
-**Beyound Store** - Where style meets innovation! 🛍️✨ 
+**Beyound Store** - Where style meets innovation!
